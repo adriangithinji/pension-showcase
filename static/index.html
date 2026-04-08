@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pension Showcase</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Defined Contribution Pension System</p>
+                <h1>Make retirement outcomes easier to see, compare, and explain.</h1>
+                <p class="hero-text">
+                    This demo keeps your original two-program structure intact. Program 1 handles the
+                    core pension calculations, while Program 2 forecasts multiple future scenarios so the
+                    member can compare risk, upside, and likely outcomes in one place.
+                </p>
+                <div class="hero-badges">
+                    <span>Core finance engine</span>
+                    <span>AI scenario forecasts</span>
+                    <span>Runs locally on localhost</span>
+                </div>
+                <div class="hero-highlights">
+                    <article>
+                        <span>Program 1</span>
+                        <strong>Contribution engine</strong>
+                        <p>Calculates employee and employer pension savings.</p>
+                    </article>
+                    <article>
+                        <span>Program 2</span>
+                        <strong>Scenario advisor</strong>
+                        <p>Projects low, baseline, and high-growth futures.</p>
+                    </article>
+                    <article>
+                        <span>Presentation-ready</span>
+                        <strong>Guided interpretation</strong>
+                        <p>Explains what the numbers mean, not only what they are.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="signal-card">
+                    <p class="mini-label">System at a glance</p>
+                    <div class="orbit-display">
+                        <div class="orbit-ring orbit-ring--outer"></div>
+                        <div class="orbit-ring orbit-ring--mid"></div>
+                        <div class="orbit-ring orbit-ring--inner"></div>
+                        <div class="orbit-core">
+                            <strong>2-Part Model</strong>
+                            <span>Core + AI</span>
+                        </div>
+                        <div class="orbit-pill orbit-pill--left">Inputs</div>
+                        <div class="orbit-pill orbit-pill--top">Growth</div>
+                        <div class="orbit-pill orbit-pill--right">Forecast</div>
+                    </div>
+                    <div class="hero-facts">
+                        <div>
+                            <span>Employer match</span>
+                            <strong>5%</strong>
+                        </div>
+                        <div>
+                            <span>Baseline growth</span>
+                            <strong>7%</strong>
+                        </div>
+                        <div>
+                            <span>Forecast range</span>
+                            <strong>5% to 10%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <section class="panel form-panel">
+                <div class="panel-head">
+                    <p class="section-tag">Guided Input</p>
+                    <h2>Build a member scenario</h2>
+                    <p>Start with a preset or enter your own values. The preview updates live before you run the full analysis.</p>
+                </div>
+
+                <div class="preset-row">
+                    <button class="preset-chip" type="button" data-name="Samuel Njoroge" data-salary="45000" data-rate="0.08" data-years="30">Starter Saver</button>
+                    <button class="preset-chip" type="button" data-name="Alice Mwangi" data-salary="85000" data-rate="0.10" data-years="25">Balanced Builder</button>
+                    <button class="preset-chip" type="button" data-name="David Kimani" data-salary="150000" data-rate="0.15" data-years="20">Executive Path</button>
+                </div>
+
+                <div class="preview-card">
+                    <div class="preview-head">
+                        <div>
+                            <p class="mini-label">Live Preview</p>
+                            <h3 id="preview-title">Estimate as you type</h3>
+                        </div>
+                        <span class="preview-badge" id="preview-label">Waiting for inputs</span>
+                    </div>
+                    <div class="preview-grid">
+                        <div>
+                            <span>Employee per month</span>
+                            <strong id="preview-employee">KES 0.00</strong>
+                        </div>
+                        <div>
+                            <span>Employer per month</span>
+                            <strong id="preview-employer">KES 0.00</strong>
+                        </div>
+                        <div>
+                            <span>Total per year</span>
+                            <strong id="preview-yearly">KES 0.00</strong>
+                        </div>
+                        <div class="preview-focus">
+                            <span>Baseline pension</span>
+                            <strong id="preview-balance">KES 0.00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="pension-form" class="pension-form">
+                    <div class="field-grid">
+                        <label class="field-card">
+                            <span class="field-step">01</span>
+                            <span class="field-label">Member name</span>
+                            <span class="field-help">This appears in the final pension report.</span>
+                            <input id="name" name="name" type="text" placeholder="e.g. Alice Mwangi" required>
+                        </label>
+
+                        <label class="field-card">
+                            <span class="field-step">02</span>
+                            <span class="field-label">Monthly salary</span>
+                            <span class="field-help">Enter the current monthly earnings before retirement.</span>
+                            <input id="monthly_salary" name="monthly_salary" type="number" min="1" step="0.01" placeholder="e.g. 85000" required>
+                        </label>
+
+                        <label class="field-card">
+                            <span class="field-step">03</span>
+                            <span class="field-label">Employee contribution rate</span>
+                            <span class="field-help">Use a decimal such as 0.10 for a 10% contribution.</span>
+                            <input id="employee_rate" name="employee_rate" type="number" min="0.01" max="0.30" step="0.01" placeholder="e.g. 0.10" required>
+                        </label>
+
+                        <label class="field-card">
+                            <span class="field-step">04</span>
+                            <span class="field-label">Years to retirement</span>
+                            <span class="field-help">The number of years contributions will continue to grow.</span>
+                            <input id="years_to_retirement" name="years_to_retirement" type="number" min="1" max="50" step="1" placeholder="e.g. 25" required>
+                        </label>
+                    </div>
+
+                    <div class="assumption-strip">
+                        <span>Employer contribution fixed at 5%</span>
+                        <span>Baseline projection uses 7% growth</span>
+                        <span>Income estimate uses a 4% withdrawal rule</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="submit-button" type="submit">Run Pension Analysis</button>
+                        <button type="button" class="ghost-button" id="demo-fill">Load Demo Values</button>
+                    </div>
+                </form>
+
+                <div class="notice" id="status-message" aria-live="polite">
+                    Fill in the member details to see a live preview, then run the complete pension and AI forecast analysis.
+                </div>
+            </section>
+
+            <section class="panel results-panel">
+                <div class="panel-head">
+                    <p class="section-tag">Results Dashboard</p>
+                    <h2>Read the pension story clearly</h2>
+                    <p>The results area is organized to help you explain what the model calculated, what it predicts, and what those outcomes mean.</p>
+                </div>
+
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-orbit">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <h3>Run the first projection</h3>
+                    <p>Use the guided form to generate a pension estimate, AI scenarios, and a year-by-year growth snapshot.</p>
+                </div>
+
+                <div id="results" class="results hidden">
+                    <section class="story-card">
+                        <div class="story-copy">
+                            <p class="mini-label">Retirement Story</p>
+                            <h3 id="story-title">-</h3>
+                            <p id="story-text">-</p>
+                            <div class="story-tags">
+                                <span id="story-baseline-tag">Baseline 7%</span>
+                                <span id="story-downside-tag">Downside 5%</span>
+                                <span id="story-upside-tag">Upside 10%</span>
+                            </div>
+                        </div>
+                        <div class="gauge-card">
+                            <p class="mini-label">Income Replacement</p>
+                            <div class="gauge-ring" id="gauge-ring">
+                                <div class="gauge-inner">
+                                    <strong id="replacement-ratio">0%</strong>
+                                    <span>of salary</span>
+                                </div>
+                            </div>
+                            <p id="gauge-caption">Replacement strength will appear after analysis.</p>
+                        </div>
+                    </section>
+
+                    <div class="metric-grid">
+                        <article class="metric-card metric-card--accent">
+                            <p>Estimated Pension</p>
+                            <h3 id="estimated-pension">-</h3>
+                            <span class="metric-note">Baseline growth projection at retirement.</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Yearly Contribution</p>
+                            <h3 id="yearly-contribution">-</h3>
+                            <span class="metric-note">Combined employee and employer savings.</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Investment Growth</p>
+                            <h3 id="investment-growth">-</h3>
+                            <span class="metric-note">Value added by compound interest over time.</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Estimated Monthly Income</p>
+                            <h3 id="monthly-income">-</h3>
+                            <span class="metric-note">Simple estimate based on a 4% withdrawal rule.</span>
+                        </article>
+                    </div>
+
+                    <div class="insight-grid">
+                        <article class="insight-card">
+                            <p class="insight-label">Member Snapshot</p>
+                            <h3 id="member-name">-</h3>
+                            <span id="member-snapshot">-</span>
+                        </article>
+                        <article class="insight-card">
+                            <p class="insight-label">Readiness Signal</p>
+                            <h3 id="readiness-label">-</h3>
+                            <span id="readiness-caption">-</span>
+                        </article>
+                        <article class="insight-card">
+                            <p class="insight-label">Scenario Spread</p>
+                            <h3 id="scenario-spread">-</h3>
+                            <span id="scenario-spread-caption">-</span>
+                        </article>
+                        <article class="insight-card">
+                            <p class="insight-label">Savings Mix</p>
+                            <h3 id="contribution-mix">-</h3>
+                            <span id="contribution-mix-caption">-</span>
+                        </article>
+                    </div>
+
+                    <section class="sub-panel">
+                        <div class="sub-panel-head">
+                            <div>
+                                <p class="section-tag">Program 1</p>
+                                <h3>Contribution Breakdown</h3>
+                            </div>
+                            <p>Clear separation of employee and employer inputs into the pension fund.</p>
+                        </div>
+                        <div class="breakdown-grid">
+                            <div>
+                                <span>Employee monthly</span>
+                                <strong id="monthly-employee">-</strong>
+                            </div>
+                            <div>
+                                <span>Employer monthly</span>
+                                <strong id="monthly-employer">-</strong>
+                            </div>
+                            <div>
+                                <span>Employee yearly</span>
+                                <strong id="yearly-employee">-</strong>
+                            </div>
+                            <div>
+                                <span>Employer yearly</span>
+                                <strong id="yearly-employer">-</strong>
+                            </div>
+                            <div class="breakdown-total">
+                                <span>Total yearly contribution</span>
+                                <strong id="yearly-total-breakdown">-</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="sub-panel">
+                        <div class="sub-panel-head">
+                            <div>
+                                <p class="section-tag">Program 2</p>
+                                <h3>AI Prediction Scenarios</h3>
+                            </div>
+                            <p>Low, baseline, and high-growth paths derived from the same yearly contribution.</p>
+                        </div>
+                        <div id="scenario-grid" class="scenario-grid"></div>
+                        <div class="scenario-bars-wrap">
+                            <div class="scenario-bars-head">
+                                <h4>Scenario Ladder</h4>
+                                <p>These bars make the spread between outcomes easy to compare at a glance.</p>
+                            </div>
+                            <div id="scenario-bars" class="scenario-bars"></div>
+                        </div>
+                    </section>
+
+                    <section class="sub-panel">
+                        <div class="sub-panel-head">
+                            <div>
+                                <p class="section-tag">Compound Growth</p>
+                                <h3>Projection Snapshot</h3>
+                            </div>
+                            <p>The last years show how growth accelerates once the balance becomes larger.</p>
+                        </div>
+                        <div class="timeline-layout">
+                            <aside class="timeline-callout">
+                                <p class="mini-label">How to explain it</p>
+                                <div class="callout-stack">
+                                    <div>
+                                        <span>Contribution effect</span>
+                                        <strong>Every year adds new savings before growth is applied.</strong>
+                                    </div>
+                                    <div>
+                                        <span>Compound effect</span>
+                                        <strong>Later years grow faster because the balance is already larger.</strong>
+                                    </div>
+                                </div>
+                            </aside>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Year</th>
+                                            <th>Opening Balance</th>
+                                            <th>Contribution</th>
+                                            <th>Growth</th>
+                                            <th>Closing Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="timeline-table"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
